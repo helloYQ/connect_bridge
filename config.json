@@ -1,0 +1,93 @@
+{
+  "cycle_ms": 1000,
+  "post_measurement_delay_ms": 2000,
+  "dry_run": true,
+  "dry_run_connect": false,
+  "opcua": {
+    "endpoint": "opc.tcp://192.168.0.10:4840",
+    "timeout_ms": 5000,
+    "username": "",
+    "password": "",
+    "security_string": ""
+  },
+  "temperature_meter": {
+    "port": "COM4",
+    "baudrate": 9600,
+    "bytesize": "SEVENBITS",
+    "stopbits": "STOPBITS_ONE",
+    "parity": "PARITY_ODD",
+    "timeout_ms": 2000,
+    "connect_delay_ms": 500,
+    "query_delay_ms": 100,
+    "encoding": "utf-8",
+    "command_terminator": "\r\n",
+    "id_command": "*IDN?",
+    "read_command": "KRDG? 0",
+    "sample_temperatures": {
+      "1": 25.1,
+      "2": 25.2,
+      "3": 25.3,
+      "4": 25.4
+    }
+  },
+  "dc_power": {
+    "visa_resource": "USB0::0x0483::0x5740::ADP3425490002::INSTR",
+    "visa_backend": "",
+    "timeout_ms": 5000,
+    "log_available_resources": true,
+    "auto_enable_outputs": true,
+    "close_outputs_on_shutdown": true,
+    "sample_outputs": {
+      "1": {
+        "voltage": 2.0,
+        "current": 0.15
+      },
+      "2": {
+        "voltage": 1.5,
+        "current": 0.1
+      }
+    }
+  },
+  "safety": {
+    "max_consecutive_errors": 3,
+    "setpoint_change_epsilon_mv": 1
+  },
+  "mappings": {
+    "temperature_channels": [
+      {
+        "channel": 1,
+        "node_id": "ns=3;s=\"Temp\".Channel1",
+        "variant_type": "Float"
+      },
+      {
+        "channel": 2,
+        "node_id": "ns=3;s=\"Temp\".Channel2",
+        "variant_type": "Float"
+      }
+    ],
+    "power_channels": [
+      {
+        "channel": 1,
+        "actual_voltage_node_id": "ns=3;s=\"Power\".Channel1.ActualVoltage",
+        "actual_current_node_id": "ns=3;s=\"Power\".Channel1.ActualCurrent",
+        "set_voltage_node_id": "ns=3;s=\"Power\".Channel1.SetVoltage",
+        "current_limit": 1.0,
+        "min_voltage": 0.0,
+        "max_voltage": 30.0,
+        "sample_set_voltage": 2.0,
+        "variant_type": "Float"
+      },
+      {
+        "channel": 2,
+        "actual_voltage_node_id": "ns=3;s=\"Power\".Channel2.ActualVoltage",
+        "actual_current_node_id": "ns=3;s=\"Power\".Channel2.ActualCurrent",
+        "set_voltage_node_id": "ns=3;s=\"Power\".Channel2.SetVoltage",
+        "current_limit": 1.0,
+        "min_voltage": 0.0,
+        "max_voltage": 30.0,
+        "sample_set_voltage": 1.5,
+        "variant_type": "Float"
+      }
+    ]
+  }
+}
